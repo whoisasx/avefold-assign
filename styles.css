@@ -67,7 +67,7 @@ h1, h2, h3, p { margin: 0; }
   letter-spacing: -.09em;
 }
 
-.wordmark span, .monogram strong { color: var(--accent); }
+.wordmark span { color: var(--accent); }
 
 .site-header nav, .footer-links { display: flex; flex-wrap: wrap; gap: clamp(14px, 2.4vw, 26px); }
 .site-header nav a, .footer-links a { color: var(--muted); font-size: .875rem; font-weight: 600; }
@@ -147,7 +147,7 @@ h1 {
 .button-outline, .button-outline:hover { background: transparent; color: var(--ink); }
 .button-outline { border-color: var(--line); }
 
-.monogram {
+.portrait {
   display: grid;
   place-items: center;
   width: clamp(168px, 23vw, 264px);
@@ -160,20 +160,13 @@ h1 {
   background-size: 22px 22px;
 }
 
-.monogram span {
-  display: grid;
-  place-content: center;
-  grid-auto-flow: column;
+.portrait img {
   width: 68%;
   aspect-ratio: 1;
+  object-fit: cover;
   border: 1px solid var(--ring);
   border-radius: 50%;
   background: var(--hero);
-  font-size: clamp(3.4rem, 8vw, 6.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.085em;
-  padding-right: .08em;
 }
 
 .profile-section { margin-top: 42px; }
@@ -230,7 +223,7 @@ h3 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.02em; }
 
 @media (max-width: 540px) {
   .hero { grid-template-columns: 1fr; padding: 30px 24px; }
-  .monogram { display: none; }
+  .portrait { display: none; }
 }
 
 @media (max-width: 350px) {
