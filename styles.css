@@ -147,7 +147,7 @@ h1 {
 .button-outline, .button-outline:hover { background: transparent; color: var(--ink); }
 .button-outline { border-color: var(--line); }
 
-.portrait {
+.hero-image {
   display: grid;
   place-items: center;
   width: clamp(168px, 23vw, 264px);
@@ -160,7 +160,7 @@ h1 {
   background-size: 22px 22px;
 }
 
-.portrait img {
+.hero-image img {
   width: 68%;
   aspect-ratio: 1;
   object-fit: cover;
@@ -223,7 +223,7 @@ h3 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.02em; }
 
 @media (max-width: 540px) {
   .hero { grid-template-columns: 1fr; padding: 30px 24px; }
-  .portrait { display: none; }
+  .hero-image { display: none; }
 }
 
 @media (max-width: 350px) {
