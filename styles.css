@@ -12,7 +12,8 @@
   --button: #5b32a9;
   --button-hover: #46238c;
   --ring: #7950b944;
-  --backdrop-opacity: .06;
+  --backdrop-opacity: .14;
+  --hero-image-brightness: 1.12;
 }
 
 :root[data-theme="dark"] {
@@ -30,6 +31,7 @@
   --button-hover: #7951c6;
   --ring: #b798ff55;
   --backdrop-opacity: .12;
+  --hero-image-brightness: 1;
 }
 
 * { box-sizing: border-box; }
@@ -48,9 +50,9 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background-image: linear-gradient(#5d35ad73, #5d35ad73),
-    url("https://whoisasx.vercel.app/_next/image?url=%2Fcoding.png&w=1200&q=75");
+    url("coding.webp");
   background-position: center;
   background-size: cover;
   opacity: var(--backdrop-opacity);
@@ -65,7 +67,12 @@ h1, h2, h3, p { margin: 0; }
   outline-offset: 4px;
 }
 
-.wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, calc(100% - 64px));
+  margin-inline: auto;
+}
 
 .site-header {
   display: flex;
@@ -163,13 +170,22 @@ h1 {
 .button-outline { border-color: var(--line); }
 
 .hero-image {
-  display: block;
+  position: relative;
   width: clamp(168px, 23vw, 264px);
   aspect-ratio: 1;
-  object-fit: cover;
+  overflow: hidden;
   border: 1px solid var(--ring);
   border-radius: 22px;
   background: var(--hero);
+}
+
+.hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--hero-image-brightness));
 }
 
 .profile-section { margin-top: 42px; scroll-margin-top: 20px; }
@@ -239,6 +255,7 @@ h3 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.02em; }
   }
 
   body::before { transition: opacity .3s ease; }
+  .hero-image img { transition: filter .3s ease; }
 }
 
 @media (max-width: 720px) {
